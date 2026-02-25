@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inventory Manager</title>
+  </head>
+  <body>
+   
+    <script>
+      let productList = [
+        "MacBook Pro",
+        "Dell XPS",
+        "Logitech Mouse",
+        "Mechanical Keyboard",
+        "USB Type C",
+      ];
+
+      let productPrices = [2000, 1500, 50, 120, 20];
+      let productStocks = [5, 0, 50, 15, 100];
+
+      while (true) {
+        let userOption = prompt(
+          "===== INVENTORY SYSTEM =====\n" +
+            "1. Danh sách sản phẩm cao cấp (>500)\n" +
+            "2. Kiểm tra dữ liệu\n" +
+            "3. Tính tổng giá trị kho\n" +
+            "4. Giảm giá 10%\n" +
+            "5. Tìm sản phẩm theo tên\n" +
+            "6. Xem trạng thái tồn kho\n" +
+            "7. Thoát\n" +
+            "Chọn (1-7):"
+        );
+
+        if (userOption === "7") {
+          alert("Chương trình kết thúc.");
+          break;
+        }
+
+        switch (userOption) {
+          case "1": {
+            let highEndItems = [];
+
+            for (let i = 0; i < productPrices.length; i++) {
+              if (productPrices[i] > 500) {
+                highEndItems.push(productList[i]);
+              }
+            }
+
+            alert("Sản phẩm cao cấp:\n" + highEndItems.join(", "));
+            break;
+          }
+
+          case "2": {
+            let hasZeroStock = productStocks.some(qty => qty === 0);
+            let allAbove100 = productPrices.every(price => price > 100);
+
+            alert(
+              "Có sản phẩm hết hàng? " + (hasZeroStock ? "Có" : "Không") +
+              "\nTất cả giá > 100? " + (allAbove100 ? "Có" : "Không")
+            );
+            break;
+          }
+
+          case "3": {
+            let warehouseValue = productPrices.reduce((total, price, idx) => {
+              return total + price * productStocks[idx];
+            }, 0);
+
+            alert("Tổng giá trị kho: $" + warehouseValue);
+            break;
+          }
+
+          case "4": {
+            productPrices = productPrices.map(price => price * 0.9);
+            alert("Đã giảm 10% giá toàn bộ sản phẩm.");
+            break;
+          }
+
+          case "5": {
+            let searchKey = prompt("Nhập từ khóa:").toLowerCase();
+            let resultText = "";
+
+            productList.forEach((item, index) => {
+              if (item.toLowerCase().includes(searchKey)) {
+                resultText +=
+                  item +
+                  " | Giá: $" +
+                  productPrices[index] +
+                  " | SL: " +
+                  productStocks[index] +
+                  "\n";
+              }
+            });
+
+            alert(resultText || "Không tìm thấy sản phẩm.");
+            break;
+          }
+
+          case "6": {
+            let stockReport = "";
+
+            productList.forEach((item, index) => {
+              let state = productStocks[index] > 0 ? "Còn hàng" : "Hết hàng";
+              stockReport += item + ": " + state + "\n";
+            });
+
+            alert("BÁO CÁO TỒN KHO\n" + stockReport);
+            break;
+          }
+
+          default:
+            alert("Lựa chọn không hợp lệ!");
+        }
+      }
+    </script>
+  </body>
+</html>
